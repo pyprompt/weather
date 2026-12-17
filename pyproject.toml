@@ -1,16 +1,15 @@
 [project]
 name = "weather"
 version = "0.1.0"
-description = ""
+description = "A Home Screen widget with the weather now, from Open-Meteo."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.15"
 dependencies = []
 
-# pyprompt-sdk's stubs and `pyprompt run` for other editors; the app has its own.
-[dependency-groups]
-dev = ["pyprompt-sdk>=2.4.2"]
-
 [tool.pyprompt]
-requires-version = ">=2.4.2"
-color = "orange"
-icon = "app.dashed"
+name = "Weather"
+icon = "cloud.sun"
+color = "blue"
+requires-version = ">=2.5.1"
+widget = "weather.widget"
