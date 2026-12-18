@@ -1,7 +1,7 @@
 import json
 import urllib.request
 
-from widgets import Content
+from views import HStack, Image, Spacer, Text, VStack, View
 
 PLACE = "Budapest"
 LATITUDE = 47.50
@@ -34,8 +34,16 @@ def describe(code: int) -> tuple[str, str]:
     return "Unknown", "questionmark"
 
 
-def widget() -> Content:
+def widget() -> View:
     with urllib.request.urlopen(URL, timeout=10) as response:
         current = json.load(response)["current"]
     words, symbol = describe(current["weather_code"])
-    return Content(f"{round(current['temperature_2m'])}°", [PLACE, words], symbol=symbol, color="blue")
+    return VStack(
+        HStack(Image.system(symbol).font("title2"), Spacer()),
+        Spacer(),
+        Text(f"{round(current['temperature_2m'])}°").font("large_title"),
+        Text(PLACE).font("subheadline"),
+        Text(words).font("subheadline"),
+        alignment="leading",
+        spacing=2,
+    )
